@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'https://expense-tracker-3d4g.onrender.com';
+const API_BASE = (import.meta.env.VITE_API_URL || 'https://expense-tracker-2u9g.onrender.com').replace(/\/$/, '');
 
 export type User = { name: string; email: string };
 
