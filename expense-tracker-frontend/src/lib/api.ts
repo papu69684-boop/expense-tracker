@@ -1,4 +1,4 @@
-const API_BASE = import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000';
+const API_BASE = import.meta.env.VITE_API_URL || 'https://expense-tracker-3d4g.onrender.com';
 
 export type User = { name: string; email: string };
 
@@ -47,7 +47,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError(0, 'Cannot reach the server. Is the backend running at http://127.0.0.1:8000?');
+    throw new ApiError(0, `Cannot reach server at ${API_BASE}. Please wait 30s if server is waking up and try again.`);
   }
 
   if (!res.ok) {
