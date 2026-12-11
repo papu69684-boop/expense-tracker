@@ -19,6 +19,9 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+@app.get("/")
+def health_check():
+    return {"status": "ok", "message": "Expense Tracker API is live"}
 
 CATEGORIES = ["Clothes", "Food", "Travel", "Medical", "Others"]
 
