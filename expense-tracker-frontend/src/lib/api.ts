@@ -47,7 +47,7 @@ export async function api<T>(path: string, options: RequestOptions = {}): Promis
       body: body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
-    throw new ApiError(0, `Cannot reach server at ${API_BASE}. Please wait 30s if server is waking up and try again.`);
+    throw new ApiError(0, `Cannot reach server Please wait 30s if server is waking up and try again.`);
   }
 
   if (!res.ok) {
